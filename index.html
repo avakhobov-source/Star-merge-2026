@@ -346,5 +346,26 @@ cv.addEventListener('click',function(e){if(state==='play')return;if(state==='ove
 window.__dbg={chal:function(){return chal;},enc:enc,dec:dec,share:share,start:start,drop:function(x){aimX=x;cd=0;drop();},step:function(dt){update(dt);},info:function(){return {n:bodies.length,score:score,state:state,maxLv:maxLv,bodies:bodies,cx:cx,cw:cw,cbot:cbot};},setT:function(){}};
 })();
 </script>
+<script id="chan-promo">
+(function(){
+try{
+var KEY='chan_promo_day',day=new Date().toDateString();
+try{if(localStorage.getItem(KEY)===day)return;}catch(e){}
+var tg=window.Telegram&&Telegram.WebApp;
+var ru=!((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||navigator.language||'ru').toLowerCase().startsWith('en');
+var el=document.createElement('div');
+el.style.cssText='position:fixed;left:10px;right:10px;margin:0 auto;width:max-content;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(140%);z-index:99999;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px);box-sizing:border-box;padding:8px 10px 8px 14px;border-radius:16px;background:rgba(30,36,48,.94);color:#fff;font:600 13px/1.25 system-ui,-apple-system,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);-webkit-tap-highlight-color:transparent';
+var tx=document.createElement('span');tx.style.cssText='flex:1';tx.textContent=ru?'📢 Новая игра каждую неделю — в нашем канале':'📢 A new game every week — join our channel';
+var go=document.createElement('button');go.textContent=ru?'Открыть':'Open';go.style.cssText='border:0;border-radius:12px;padding:8px 12px;background:#f2b01e;color:#3a2a00;font:700 13px system-ui;cursor:pointer';
+var x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','close');x.style.cssText='border:0;background:none;color:#aab4bf;font:700 15px system-ui;padding:6px;cursor:pointer';
+el.appendChild(tx);el.appendChild(go);el.appendChild(x);
+function hide(){el.style.transform='translateY(140%)';setTimeout(function(){try{el.remove();}catch(e){}},600);}
+function mark(){try{localStorage.setItem(KEY,day);}catch(e){}}
+go.addEventListener('click',function(e){e.stopPropagation();mark();var u='https://t.me/games_2026_new';try{if(tg&&tg.openTelegramLink){tg.openTelegramLink(u);hide();return;}}catch(er){}window.open(u,'_blank');hide();});
+x.addEventListener('click',function(e){e.stopPropagation();mark();hide();});
+setTimeout(function(){document.body.appendChild(el);requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.transform='translateY(0)';});});setTimeout(function(){mark();hide();},9000);},7000);
+}catch(e){}
+})();
+</script>
 </body>
 </html>
